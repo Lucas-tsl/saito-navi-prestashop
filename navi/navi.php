@@ -25,7 +25,7 @@ class Navi extends Module
     const DEFAULT_STORIES_CLOSE_BG = '#000000';
     const DEFAULT_STORIES_OVERLAY_BG = '#000000';
     const DEFAULT_FAB_POSITION = 'right';
-    const REPO_URL = 'https://github.com/Lucas-tsl/navi-prestashop';
+    const REPO_URL = 'https://github.com/Lucas-tsl/saito-navi-prestashop';
 
     const DEFAULT_STORIES_PHONE_PADDING = '10';
     const DEFAULT_STORIES_PHONE_WIDTH = '200';
