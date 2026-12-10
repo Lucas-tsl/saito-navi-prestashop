@@ -9,6 +9,9 @@ curseur), ajout au panier sticky, et bulles vidéo "stories" sur les fiches
 produit — chacun s'affichant dans le même objet visuel plutôt que comme des
 widgets indépendants.
 
+📖 **Documentation et téléchargement : [lucas-troteseil.fr/saito/saito-navi](https://lucas-troteseil.fr/saito/saito-navi)**  
+📝 Article : [Navi : d'un correctif ponctuel à un hub d'engagement WordPress et PrestaShop](https://lucas-troteseil.fr/blog/navi-hub-engagement-wordpress-prestashop)
+
 ## État actuel
 
 - ✅ Bouton flottant (FAB) à 3 états : fermé / menu / détail.
