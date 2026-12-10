@@ -42,10 +42,11 @@ widgets indépendants.
 
 ## Installation
 
-1. Copier le dossier `navi/` dans `modules/` de l'installation PrestaShop
-   cible.
-2. Installer le module depuis le Back Office (Modules > Gestionnaire de
-   modules).
+1. Télécharger [`navi.zip`](https://github.com/Lucas-tsl/saito-navi-prestashop/releases/latest/download/navi.zip)
+   (dernière [release](https://github.com/Lucas-tsl/saito-navi-prestashop/releases)).
+2. Back Office : Modules > Gestionnaire de modules > Installer un module,
+   puis déposer le zip. Par FTP, on peut aussi copier le dossier `navi/`
+   dans `modules/` et installer le module depuis le gestionnaire.
 3. Configurer la bannière cookies (Modules > Navi > Configurer) : logo,
    texte, liens politique de confidentialité / mentions légales.
 
