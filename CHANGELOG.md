@@ -1,5 +1,12 @@
 # Changelog
 
+## Non publié
+
+- Dépôt GitHub renommé `navi-prestashop` → `saito-navi-prestashop`, pour
+  suivre le nommage de la famille Saito (`saito-ai-disclosure-prestashop`,
+  `saito-topbar-prestashop`). Le nom technique du module reste `navi` :
+  aucune réinstallation nécessaire. L'ancienne adresse redirige.
+
 ## 1.7.2
 
 - Refactor interne : la couche données/upload des stories (table
