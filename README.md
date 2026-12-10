@@ -208,12 +208,12 @@ vraie instance PrestaShop (pas branchée en CI, à lancer manuellement).
 
 - Panier sticky : pas de sélecteur de variation/déclinaison pour les
   produits avec combinaisons — voir
-  [issue #1](https://github.com/Lucas-tsl/navi-prestashop/issues/1),
+  [issue #1](https://github.com/Lucas-tsl/saito-navi-prestashop/issues/1),
   contributions bienvenues.
 - Traductions : les chaînes passent par `$this->l()`/`{l}` mais aucun
   fichier `translations/<iso>.php` n'existe encore — le module est
   aujourd'hui francophone par défaut. Voir
-  [issue #2](https://github.com/Lucas-tsl/navi-prestashop/issues/2),
+  [issue #2](https://github.com/Lucas-tsl/saito-navi-prestashop/issues/2),
   contributions bienvenues.
 - Multiboutique : non testé/optimisé spécifiquement.
 
