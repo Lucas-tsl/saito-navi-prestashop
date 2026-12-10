@@ -1,11 +1,15 @@
 # Changelog
 
-## Non publié
+## 1.7.3
 
+- Première release GitHub avec zip installable : `navi.zip` (nom fixe,
+  lien stable `releases/latest/download/navi.zip`) et `navi-1.7.3.zip`.
+  Script `scripts/build-zip.sh`, zip construit par la CI en artefact.
 - Dépôt GitHub renommé `navi-prestashop` → `saito-navi-prestashop`, pour
   suivre le nommage de la famille Saito (`saito-ai-disclosure-prestashop`,
   `saito-topbar-prestashop`). Le nom technique du module reste `navi` :
-  aucune réinstallation nécessaire. L'ancienne adresse redirige.
+  aucune réinstallation nécessaire. L'ancienne adresse redirige. Les liens
+  de la page de configuration (dépôt, signalement de bug) suivent.
 
 ## 1.7.2
 
