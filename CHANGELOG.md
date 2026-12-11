@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.2
+
+- Le menu **Saito** reste ouvert sur la configuration d'un module Saito, avec l'onglet du module actif (avant, le back-office ouvrait le menu Modules).
+- Logo du menu aligné sur les icônes natives (même boîte, même hauteur de ligne). Saito Hub 1.0.2.
+- Le menu Saito embarqué (`saitohub/`, contrôleurs `AdminSaito*`) est sous licence MIT (`saitohub/LICENSE`).
+- Mise à jour : script `upgrade/upgrade-1.8.2.php` (hook
+  `actionAdminMenuTabsModifier`).
+
 ## 1.8.1
 
 - Logo Saito du menu en blanc : il prend la couleur du menu comme les
