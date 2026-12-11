@@ -12,6 +12,7 @@ if (!defined('_PS_VERSION_')) {
 }
 
 require_once dirname(__FILE__) . '/classes/NaviStoryManager.php';
+require_once dirname(__FILE__) . '/saitohub/load.php';
 
 class Navi extends Module
 {
@@ -68,7 +69,7 @@ class Navi extends Module
     {
         $this->name = 'navi';
         $this->tab = 'front_office_features';
-        $this->version = '1.7.3';
+        $this->version = '1.8.0';
         $this->author = 'Troteseil Lucas';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -181,7 +182,50 @@ class Navi extends Module
             Configuration::updateValue($info['mobileKey'], '1');
         }
 
+        $ok = $this->installSaitoMenu() && $ok;
+
         return $ok;
+    }
+
+    /**
+     * Menu Saito du back-office (Personnaliser > Saito > Saito Navi), commun
+     * aux modules Saito : voir saitohub/.
+     *
+     * @return bool
+     */
+    public function installSaitoMenu()
+    {
+        $hub = saito_hub();
+
+        return $hub::install($this, ['AdminSaitoNavi' => ['fr' => 'Saito Navi', 'en' => 'Saito Navi']]);
+    }
+
+    public function hookDisplayBackOfficeHeader()
+    {
+        $hub = saito_hub();
+
+        return $hub::backOfficeHeader();
+    }
+
+    public function enable($force_all = false)
+    {
+        if (!parent::enable($force_all)) {
+            return false;
+        }
+        // Le menu Saito, masqué avec un module Saito désactivé, revient.
+        $hub = saito_hub();
+
+        return $hub::enable($this);
+    }
+
+    public function disable($force_all = false)
+    {
+        // Avant parent::disable() (qui masque les onglets du module) : le
+        // menu Saito passe à un autre module Saito actif, s'il y en a un.
+        $hub = saito_hub();
+        $hub::disable($this);
+
+        return parent::disable($force_all);
     }
 
     /**
@@ -204,10 +248,19 @@ class Navi extends Module
         }
 
         $this->story->installUploadDir();
+
+        if (!Tab::getIdFromClassName('AdminSaitoNavi')) {
+            $this->installSaitoMenu();
+        }
     }
 
     public function uninstall()
     {
+        // Avant parent::uninstall() (qui supprime les onglets du module) : le
+        // menu Saito passe à un autre module Saito installé, s'il y en a un.
+        $hub = saito_hub();
+        $hub::uninstall($this);
+
         $ok = parent::uninstall()
             && $this->story->uninstallTable()
             && $this->story->uninstallUploadDir()

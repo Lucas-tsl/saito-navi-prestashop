@@ -47,11 +47,24 @@ widgets indépendants.
 2. Back Office : Modules > Gestionnaire de modules > Installer un module,
    puis déposer le zip. Par FTP, on peut aussi copier le dossier `navi/`
    dans `modules/` et installer le module depuis le gestionnaire.
-3. Configurer la bannière cookies (Modules > Navi > Configurer) : logo,
+3. Configurer la bannière cookies (Personnaliser > Saito > Saito Navi) : logo,
    texte, liens politique de confidentialité / mentions légales.
 
 Compatible PrestaShop 1.7 → 8.x (voir `ps_versions_compliancy` dans
 `navi/navi.php`).
+
+## Menu Saito du back-office
+
+Le module ajoute le menu **Personnaliser > Saito**, commun aux modules Saito pour PrestaShop
+(Saito Navi, Saito AI Disclosure, Saito Cache, Saito Top Bar) :
+
+- **Tableau de bord** : les modules Saito, installés ou non, avec leur version et un lien vers leurs réglages ;
+- **Saito Navi** : ouvre la configuration du module ;
+- **Documentation** : chaque module, sa description et un lien vers sa page sur lucas-troteseil.fr/saito.
+
+Le menu est embarqué dans chaque module (dossier `saitohub/`, copie du dépôt
+[saito-hub](https://github.com/Lucas-tsl/saito-hub)). Il reste en place tant qu'un module Saito
+est installé : si le module qui le porte est désinstallé ou désactivé, un autre module Saito le reprend.
 
 ## Architecture
 
@@ -61,6 +74,9 @@ navi/
 ├── config.xml
 ├── classes/
 │   └── NaviStoryManager.php        # Table navi_story, upload/validation MP4, YouTube
+├── controllers/admin/              # Onglets du menu Saito (communs + Saito Navi)
+├── saitohub/                       # Menu Saito, copie de saito-hub (ne pas modifier ici)
+├── upgrade/                        # Scripts de mise à jour
 └── views/
     ├── css/       core.css, cookie-consent.css, accessibility.css,
     │              sticky-cart.css, stories.css

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8.0
+
+- Menu **Personnaliser > Saito** du back-office, commun aux modules Saito
+  pour PrestaShop (comme le menu Saito des plugins WordPress) : tableau de
+  bord des modules Saito, onglet **Saito Navi** vers la configuration,
+  documentation. Embarqué dans `navi/saitohub/` (Saito Hub 1.0.0).
+- Si Navi porte le menu et qu'on le désinstalle ou le désactive, un autre
+  module Saito installé le reprend.
+- Mise à jour depuis 1.7.x : script `upgrade/upgrade-1.8.0.php`. Une
+  installation incomplète retrouve aussi l'onglet en ouvrant la configuration.
+
 ## 1.7.3
 
 - Première release GitHub avec zip installable : `navi.zip` (nom fixe,
