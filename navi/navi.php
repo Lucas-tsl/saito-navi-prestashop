@@ -69,7 +69,7 @@ class Navi extends Module
     {
         $this->name = 'navi';
         $this->tab = 'front_office_features';
-        $this->version = '1.8.1';
+        $this->version = '1.8.2';
         $this->author = 'Troteseil Lucas';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -205,6 +205,13 @@ class Navi extends Module
         $hub = saito_hub();
 
         return $hub::backOfficeHeader();
+    }
+
+    public function hookActionAdminMenuTabsModifier($params)
+    {
+        // Configuration du module : le menu Saito reste ouvert.
+        $hub = saito_hub();
+        $hub::menuTabs($params['tabs']);
     }
 
     public function enable($force_all = false)
