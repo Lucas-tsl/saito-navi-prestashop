@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.1
+
+- Logo Saito du menu en blanc : il prend la couleur du menu comme les
+  autres icônes du back-office (gris, blanc au survol ou menu ouvert).
+  Saito Hub 1.0.1.
+
 ## 1.8.0
 
 - Menu **Personnaliser > Saito** du back-office, commun aux modules Saito
