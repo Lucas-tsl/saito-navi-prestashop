@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.3
+
+- Icône et logo Saito en vert. Saito Hub 1.0.3.
+
 ## 1.8.2
 
 - Le menu **Saito** reste ouvert sur la configuration d'un module Saito, avec l'onglet du module actif (avant, le back-office ouvrait le menu Modules).
