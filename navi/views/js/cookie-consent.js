@@ -3,6 +3,15 @@ document.addEventListener('DOMContentLoaded', function () {
     var modal = document.getElementById('navi-cookie-modal-overlay');
     var modalBox = modal ? modal.querySelector('.navi-cookie-modal') : null;
 
+    // Cases préremplies avec le choix enregistré, lu dans les cookies par
+    // hookDisplayHeader (navi.php) : la page peut sortir d'un cache.
+    var chkStats = document.getElementById('navi-chk-stats');
+    var chkMkt = document.getElementById('navi-chk-mkt');
+    if (window.naviConsent && chkStats && chkMkt) {
+        chkStats.checked = window.naviConsent.stats;
+        chkMkt.checked = window.naviConsent.mkt;
+    }
+
     var lastFocusedElement = null;
 
     function getFocusableModalElements() {
