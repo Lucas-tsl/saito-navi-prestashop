@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.8.4
+
+- Tableau de bord Saito : sur PrestaShop 8, l'icône des
+  boutons Réglages et Télécharger ne colle plus au texte. Saito Hub 1.0.4.
+- Bannière cookies : il manquait le « / » entre le domaine et `img/` dans
+  l'adresse du logo pré-remplie à l'installation, l'image ne s'affichait pas.
+  La mise à jour corrige l'adresse enregistrée ; une adresse saisie à la main
+  n'est pas modifiée.
+
 ## 1.8.3
 
 - Icône et logo Saito en vert. Saito Hub 1.0.3.

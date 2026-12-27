@@ -69,7 +69,7 @@ class Navi extends Module
     {
         $this->name = 'navi';
         $this->tab = 'front_office_features';
-        $this->version = '1.8.3';
+        $this->version = '1.8.4';
         $this->author = 'Troteseil Lucas';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -309,7 +309,10 @@ class Navi extends Module
     {
         $logo = Configuration::get('PS_LOGO');
 
-        return $logo ? Context::getContext()->shop->getBaseURL(true, false) . 'img/' . $logo : '';
+        $shop = Context::getContext()->shop;
+
+        // physical_uri : « / », ou le dossier de la boutique (« /boutique/ »).
+        return $logo ? $shop->getBaseURL(true, false) . $shop->physical_uri . 'img/' . $logo : '';
     }
 
     /**
