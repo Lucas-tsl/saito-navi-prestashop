@@ -912,26 +912,29 @@ class Navi extends Module
     public function hookDisplayHeader()
     {
         $consentVersion = '1';
-        $hasConsent = isset($_COOKIE['navi_consent_all'])
-            && isset($_COOKIE['navi_consent_version'])
-            && $_COOKIE['navi_consent_version'] === $consentVersion;
-        $statsGranted = $hasConsent && isset($_COOKIE['navi_consent_stats']) && $_COOKIE['navi_consent_stats'] === '1';
-        $mktGranted = $hasConsent && isset($_COOKIE['navi_consent_mkt']) && $_COOKIE['navi_consent_mkt'] === '1';
 
-        // Un visiteur dont le choix est déjà connu (cookie déjà posé) n'a pas
-        // besoin d'attendre : wait_for_update ne sert qu'à laisser un
-        // NOUVEAU visiteur le temps de répondre à la bannière.
-        $waitForUpdate = $hasConsent ? 0 : 500;
-
+        // Les cookies sont lus par le navigateur, jamais par PHP : la page
+        // doit être identique pour tous les visiteurs, sinon un cache de
+        // pages (Saito Cache, CDN...) transmet le choix de l'un aux autres.
+        // Script synchrone : le choix est connu avant tout script suivant.
+        // wait_for_update ne sert qu'à laisser un NOUVEAU visiteur le temps
+        // de répondre à la bannière.
         return '<script>
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            window.naviConsent = (function () {
+                function has(name, value) {
+                    return ("; " + document.cookie + ";").indexOf("; " + name + "=" + value + ";") !== -1;
+                }
+                var all = has("navi_consent_all", "1") && has("navi_consent_version", "' . $consentVersion . '");
+                return { all: all, stats: all && has("navi_consent_stats", "1"), mkt: all && has("navi_consent_mkt", "1") };
+            })();
             gtag("consent", "default", {
-                "ad_storage": "' . ($mktGranted ? 'granted' : 'denied') . '",
-                "ad_user_data": "' . ($mktGranted ? 'granted' : 'denied') . '",
-                "ad_personalization": "' . ($mktGranted ? 'granted' : 'denied') . '",
-                "analytics_storage": "' . ($statsGranted ? 'granted' : 'denied') . '",
-                "wait_for_update": ' . (int) $waitForUpdate . '
+                "ad_storage": window.naviConsent.mkt ? "granted" : "denied",
+                "ad_user_data": window.naviConsent.mkt ? "granted" : "denied",
+                "ad_personalization": window.naviConsent.mkt ? "granted" : "denied",
+                "analytics_storage": window.naviConsent.stats ? "granted" : "denied",
+                "wait_for_update": window.naviConsent.all ? 0 : 500
             });
         </script>' . $this->getConfigStyleTag();
     }
@@ -1235,19 +1238,11 @@ class Navi extends Module
      */
     public function hookDisplayBeforeBodyClosingTag($params)
     {
-        $consentVersion = '1';
-        $hasConsent = isset($_COOKIE['navi_consent_all'])
-            && isset($_COOKIE['navi_consent_version'])
-            && $_COOKIE['navi_consent_version'] === $consentVersion;
-
         $this->context->smarty->assign([
             'navi_cookie_logo_url' => Configuration::get('NAVI_COOKIE_LOGO_URL'),
             'navi_cookie_text' => Configuration::get('NAVI_COOKIE_TEXT'),
             'navi_cookie_privacy_url' => Configuration::get('NAVI_COOKIE_PRIVACY_URL') ?: '#',
             'navi_cookie_legal_url' => Configuration::get('NAVI_COOKIE_LEGAL_URL') ?: '#',
-            'navi_cookie_choice_made' => $hasConsent,
-            'navi_cookie_stats_checked' => isset($_COOKIE['navi_consent_stats']) && $_COOKIE['navi_consent_stats'] === '1',
-            'navi_cookie_mkt_checked' => isset($_COOKIE['navi_consent_mkt']) && $_COOKIE['navi_consent_mkt'] === '1',
             'navi_gear_svg' => $this->getGearSvg(),
             'navi_fab_position' => in_array(Configuration::get('NAVI_FAB_POSITION'), ['left', 'right'], true) ? Configuration::get('NAVI_FAB_POSITION') : self::DEFAULT_FAB_POSITION,
         ]);

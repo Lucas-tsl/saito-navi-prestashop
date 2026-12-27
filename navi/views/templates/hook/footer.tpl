@@ -21,7 +21,7 @@
     <div id="navi-fab-detail" class="navi-fab-detail"></div>
 </div>
 
-<div id="navi-cookie-banner" class="navi-cookie-banner" role="region" aria-labelledby="navi-cookie-banner-title" style="display: {if $navi_cookie_choice_made}none{else}block{/if};">
+<div id="navi-cookie-banner" class="navi-cookie-banner" role="region" aria-labelledby="navi-cookie-banner-title" style="display: block;">
     {if $navi_cookie_logo_url}<img src="{$navi_cookie_logo_url|escape:'html':'UTF-8'}" alt="" class="navi-cookie-logo">{/if}
     <h3 class="navi-cookie-title" id="navi-cookie-banner-title">{l s='Gérer le consentement' mod='navi'}</h3>
     <p class="navi-cookie-desc">{$navi_cookie_text|escape:'html':'UTF-8'|nl2br nofilter}</p>
@@ -37,6 +37,14 @@
     </div>
     <button id="navi-cookie-btn-prefs" class="navi-cookie-btn-link">{l s='Personnaliser mes choix' mod='navi'}</button>
 </div>
+{* Choix déjà fait : bannière masquée par le navigateur, avant son affichage.
+   Jamais côté serveur, la page pouvant sortir d'un cache partagé entre
+   visiteurs (voir hookDisplayHeader, navi.php). *}
+{literal}<script>
+    if (window.naviConsent && window.naviConsent.all) {
+        document.getElementById('navi-cookie-banner').style.display = 'none';
+    }
+</script>{/literal}
 
 <div id="navi-cookie-modal-overlay" class="navi-cookie-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="navi-cookie-modal-title" tabindex="-1">
     <div class="navi-cookie-modal" tabindex="-1">
@@ -55,14 +63,14 @@
                     <strong>{l s='Statistiques (Google Analytics)' mod='navi'}</strong>
                     <p class="navi-cookie-desc">{l s="Pour mesurer l'audience de la boutique." mod='navi'}</p>
                 </label>
-                <input type="checkbox" id="navi-chk-stats" {if $navi_cookie_stats_checked}checked{/if}>
+                <input type="checkbox" id="navi-chk-stats">
             </div>
             <div class="navi-cookie-type">
                 <label for="navi-chk-mkt">
                     <strong>{l s='Marketing (Pixel Facebook, Google Ads)' mod='navi'}</strong>
                     <p class="navi-cookie-desc">{l s='Pour afficher des publicités ciblées.' mod='navi'}</p>
                 </label>
-                <input type="checkbox" id="navi-chk-mkt" {if $navi_cookie_mkt_checked}checked{/if}>
+                <input type="checkbox" id="navi-chk-mkt">
             </div>
             <div class="navi-cookie-actions" style="margin-top: 20px;">
                 <button id="navi-cookie-btn-save-prefs" class="navi-cookie-btn navi-cookie-btn-accepter">{l s='Enregistrer mes choix' mod='navi'}</button>

@@ -124,7 +124,9 @@ thème sans toucher aux fichiers du module.
    n'existe encore — l'appel `consent/default` est donc pris en compte
    quel que soit l'ordre de chargement réel de Google Analytics/Tag
    Manager, **à condition que ce hook s'exécute avant leur propre
-   script** (voir Mise en place ci-dessous).
+   script** (voir Mise en place ci-dessous). Les cookies de choix sont lus
+   par ce script, dans le navigateur, et jamais par PHP : la page est
+   identique pour tous les visiteurs et peut être mise en cache.
 2. La bannière (bas de l'écran) et la modale de préférences (accessible
    depuis le bouton flottant) laissent l'utilisateur choisir : Tout
    accepter / Tout refuser / Personnaliser (statistiques et marketing
