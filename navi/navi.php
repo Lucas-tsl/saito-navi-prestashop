@@ -570,7 +570,8 @@ class Navi extends Module
             'navi_phone_width_ticks' => range(self::MIN_STORIES_PHONE_WIDTH, self::MAX_STORIES_PHONE_WIDTH, 10),
         ]);
 
-        return $this->fetch('module:' . $this->name . '/views/templates/admin/video-appearance.tpl');
+        // display() : même raison que hookDisplayAdminProductsExtra().
+        return $this->display(__FILE__, 'views/templates/admin/video-appearance.tpl');
     }
 
     /**
@@ -1326,7 +1327,9 @@ class Navi extends Module
             'navi_story_max_bytes' => NaviStoryManager::MAX_UPLOAD_BYTES,
         ]);
 
-        return $this->fetch('module:' . $this->name . '/views/templates/admin/story-fields.tpl');
+        // display() et non fetch('module:...') : dans l'administration de
+        // PrestaShop 1.7.5, un gabarit « module: » est toujours rendu vide.
+        return $this->display(__FILE__, 'views/templates/admin/story-fields.tpl');
     }
 
     /**

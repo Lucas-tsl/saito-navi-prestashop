@@ -41,6 +41,9 @@ test.describe('Panier sticky', () => {
         await page.goto(productUrl(PRODUCT_IN_STOCK));
         await acceptCookies(page);
 
+        // Laisse passer la vérification faite 300 ms après le chargement : elle
+        // refermerait le panneau sur une page très rapide.
+        await page.waitForTimeout(500);
         await page.evaluate(() => {
             document.dispatchEvent(new CustomEvent('navi:action', { detail: { action: 'open-sticky-cart' } }));
         });

@@ -9,6 +9,8 @@
   ayant accepté : pas de bannière et Consent Mode déjà sur `granted`.
   La mise à jour vide Saito Cache ; **vider soi-même tout autre cache de
   pages (CDN, Varnish...).**
+- Stories : sur PrestaShop 1.7.5, les champs de la fiche produit et le
+  réglage de la taille de la vidéo n'apparaissaient pas.
 
 ## 1.8.2
 
