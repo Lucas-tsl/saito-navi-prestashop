@@ -1,5 +1,9 @@
 # Changelog
 
+## Non publié
+
+- Nouvelle identité Saito : logo, icône du module et icône du menu. Saito Hub 1.0.5.
+
 ## 1.8.4
 
 - Tableau de bord Saito : sur PrestaShop 8, l'icône des
