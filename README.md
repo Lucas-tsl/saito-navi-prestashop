@@ -229,9 +229,10 @@ vraie instance PrestaShop (pas branchée en CI, à lancer manuellement).
   produits avec combinaisons — voir
   [issue #1](https://github.com/Lucas-tsl/saito-navi-prestashop/issues/1),
   contributions bienvenues.
-- Traductions : les chaînes passent par `$this->l()`/`{l}` mais aucun
-  fichier `translations/<iso>.php` n'existe encore — le module est
-  aujourd'hui francophone par défaut. Voir
+- Traductions : français (langue du code) et anglais
+  (`navi/translations/en.php`, contrôlé par `php tests/test-translations.php`).
+  Pour une autre langue, traduire ce fichier sous le nom
+  `navi/translations/<iso>.php`. Voir
   [issue #2](https://github.com/Lucas-tsl/saito-navi-prestashop/issues/2),
   contributions bienvenues.
 - Multiboutique : non testé/optimisé spécifiquement.
