@@ -586,12 +586,12 @@ class Navi extends Module
      */
     private function getHelpBlock()
     {
-        $issueBody = "**Version du module Navi :** " . $this->version . "\n"
-            . '**Version PrestaShop :** ' . _PS_VERSION_ . "\n"
-            . '**Thème actif :** ' . Configuration::get('PS_THEME_NAME') . "\n\n"
-            . "**Description du problème**\n\n\n"
-            . "**Étapes pour reproduire**\n1. \n2. \n3. \n\n"
-            . "**Comportement attendu**\n\n";
+        $issueBody = '**' . $this->l('Version du module Navi :') . '** ' . $this->version . "\n"
+            . '**' . $this->l('Version PrestaShop :') . '** ' . _PS_VERSION_ . "\n"
+            . '**' . $this->l('Thème actif :') . '** ' . Configuration::get('PS_THEME_NAME') . "\n\n"
+            . '**' . $this->l('Description du problème') . "**\n\n\n"
+            . '**' . $this->l('Étapes pour reproduire') . "**\n1. \n2. \n3. \n\n"
+            . '**' . $this->l('Comportement attendu') . "**\n\n";
 
         $issueUrl = self::REPO_URL . '/issues/new?title=' . rawurlencode('[Bug] ')
             . '&body=' . rawurlencode($issueBody);
