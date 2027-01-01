@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.6
+
+- Module disponible en anglais (`en` et `gb`), menu Saito compris. Rien ne change en français. Saito Hub 1.0.6.
+- Bannière cookies : tant que le texte est celui d'origine, il suit la langue
+  affichée. Un texte personnalisé n'est pas modifié.
+
 ## 1.8.5
 
 - Nouvelle identité Saito : logo, icône du module et icône du menu. Saito Hub 1.0.5.
