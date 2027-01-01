@@ -81,6 +81,12 @@ $_MODULE = [];
 require $root . '/translations/en.php';
 
 $errors = [];
+// Bannière cookies : les deux textes d'origine reconnus par getCookieText() sont ceux de l() et de en.php.
+$module = file_get_contents($root . '/navi.php');
+preg_match("/DEFAULT_COOKIE_TEXTS = \[\s*'([^']+)',\s*'([^']+)',/", $module, $cookie);
+if (!isset($_MODULE[translation_key($name, $name, $cookie[1])]) || $_MODULE[translation_key($name, $name, $cookie[1])] !== $cookie[2]) {
+    $errors[] = 'DEFAULT_COOKIE_TEXTS ne correspond plus au texte de la bannière ou à sa traduction';
+}
 foreach (array_diff_key($expected, $_MODULE) as $key => $text) {
     $errors[] = "à traduire : \$_MODULE['" . $key . "'] = '…'; // " . $text;
 }
