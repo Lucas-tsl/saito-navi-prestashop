@@ -1,6 +1,6 @@
-# Navi
+![Saito Navi](.github/banner.png)
 
-<img src="assets/logo.png" alt="Logo Navi" width="96" height="96">
+# Navi
 
 Hub d'engagement flottant pour PrestaShop : un seul bouton flottant qui
 regroupe plusieurs modules d'engagement client — consentement cookies
