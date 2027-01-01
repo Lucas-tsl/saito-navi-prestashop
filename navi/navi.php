@@ -16,6 +16,11 @@ require_once dirname(__FILE__) . '/saitohub/load.php';
 
 class Navi extends Module
 {
+    /** Textes d'origine de la bannière cookies, français puis anglais (voir getCookieText()). */
+    const DEFAULT_COOKIE_TEXTS = [
+        'Nous utilisons des cookies pour assurer le bon fonctionnement du site, analyser notre trafic et personnaliser nos publicités. Vous pouvez choisir vos préférences ci-dessous.',
+        'We use cookies to ensure the site works properly, analyze our traffic, and personalize our ads. You can choose your preferences below.',
+    ];
     const DEFAULT_COLOR_ACCENT = '#2563eb';
     const DEFAULT_COLOR_ACCENT_DEEP = '#1e40af';
     const DEFAULT_RADIUS_BUTTON = '4';
@@ -354,6 +359,20 @@ class Navi extends Module
     }
 
     /**
+     * Texte de la bannière cookies. Un seul texte est enregistré pour toutes
+     * les langues : tant que c'est celui d'origine, il suit la langue affichée.
+     * Un texte saisi par le marchand n'est jamais remplacé.
+     *
+     * @return string
+     */
+    private function getCookieText()
+    {
+        $saved = (string) Configuration::get('NAVI_COOKIE_TEXT');
+
+        return in_array($saved, self::DEFAULT_COOKIE_TEXTS, true) ? $this->getDefaultCookieText() : $saved;
+    }
+
+    /**
      * Réglages back-office (Modules > Navi > Configurer), organisés en
      * sections distinctes (une par fonctionnalité) plutôt qu'un seul
      * formulaire plat : bannière cookies, mini-panier automatique,
@@ -586,12 +605,12 @@ class Navi extends Module
      */
     private function getHelpBlock()
     {
-        $issueBody = "**Version du module Navi :** " . $this->version . "\n"
-            . '**Version PrestaShop :** ' . _PS_VERSION_ . "\n"
-            . '**Thème actif :** ' . Configuration::get('PS_THEME_NAME') . "\n\n"
-            . "**Description du problème**\n\n\n"
-            . "**Étapes pour reproduire**\n1. \n2. \n3. \n\n"
-            . "**Comportement attendu**\n\n";
+        $issueBody = '**' . $this->l('Version du module Navi :') . '** ' . $this->version . "\n"
+            . '**' . $this->l('Version PrestaShop :') . '** ' . _PS_VERSION_ . "\n"
+            . '**' . $this->l('Thème actif :') . '** ' . Configuration::get('PS_THEME_NAME') . "\n\n"
+            . '**' . $this->l('Description du problème') . "**\n\n\n"
+            . '**' . $this->l('Étapes pour reproduire') . "**\n1. \n2. \n3. \n\n"
+            . '**' . $this->l('Comportement attendu') . "**\n\n";
 
         $issueUrl = self::REPO_URL . '/issues/new?title=' . rawurlencode('[Bug] ')
             . '&body=' . rawurlencode($issueBody);
@@ -682,7 +701,7 @@ class Navi extends Module
         $helper = $this->newHelperForm('submitNaviCookie');
         $helper->fields_value = array_merge([
             'NAVI_COOKIE_LOGO_URL' => Configuration::get('NAVI_COOKIE_LOGO_URL'),
-            'NAVI_COOKIE_TEXT' => Configuration::get('NAVI_COOKIE_TEXT'),
+            'NAVI_COOKIE_TEXT' => $this->getCookieText(),
             'NAVI_COOKIE_PRIVACY_URL' => Configuration::get('NAVI_COOKIE_PRIVACY_URL'),
             'NAVI_COOKIE_LEGAL_URL' => Configuration::get('NAVI_COOKIE_LEGAL_URL'),
         ], $this->visibilityFieldsValue('NAVI_COOKIE_SHOW_DESKTOP'));
@@ -1244,7 +1263,7 @@ class Navi extends Module
     {
         $this->context->smarty->assign([
             'navi_cookie_logo_url' => Configuration::get('NAVI_COOKIE_LOGO_URL'),
-            'navi_cookie_text' => Configuration::get('NAVI_COOKIE_TEXT'),
+            'navi_cookie_text' => $this->getCookieText(),
             'navi_cookie_privacy_url' => Configuration::get('NAVI_COOKIE_PRIVACY_URL') ?: '#',
             'navi_cookie_legal_url' => Configuration::get('NAVI_COOKIE_LEGAL_URL') ?: '#',
             'navi_gear_svg' => $this->getGearSvg(),
