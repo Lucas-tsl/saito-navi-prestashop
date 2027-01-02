@@ -74,7 +74,7 @@ class Navi extends Module
     {
         $this->name = 'navi';
         $this->tab = 'front_office_features';
-        $this->version = '1.8.6';
+        $this->version = '1.8.7';
         $this->author = 'Troteseil Lucas';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -439,7 +439,9 @@ class Navi extends Module
             $output .= $confirmation;
         }
 
-        return $output . $this->renderTabs();
+        $hub = saito_hub();
+
+        return $output . $this->renderTabs() . $hub::supportLink();
     }
 
     private function saveVisibilityToggle($desktopKey, $mobileKey)
